@@ -1,0 +1,39 @@
+{
+	// Change name to match your project name:
+	"name": "esp-base",
+	"build": {
+		"dockerfile": "Dockerfile",
+		"context": ".."
+	},
+	"runArgs": [
+		// Required for serial port access:
+		"--privileged"
+		// Removed for mac compatability; if not on mac and device name stable, set it here:
+		// "--device=/dev/ttyUSB0"
+	],
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"espressif.esp-idf-extension",
+				"ms-vscode.cpptools-extension-pack",
+                "ms-vscode.cmake-tools"
+			],
+			"settings": {
+				// Removed for mac compatability; if not on mac and device name stable, set it here:
+				// "idf.port": "/dev/ttyUSB0",
+				"terminal.integrated.defaultProfile.linux": "bash",
+				"idf.gitPath": "/usr/bin/git",
+				"idf.espIdfPath": "/opt/esp/idf",
+				"idf.toolsPath": "/opt/esp",
+				"idf.pythonBinPath": "/opt/esp/python_env/idf5.4_py3.12_env/bin/python",
+				"idf.showOnboardingOnInit": false,
+				// If using JTAG debugging, openOcdConfigs is required.
+				// Update for specific jtag module and target esp soc.
+				"idf.openOcdConfigs": [
+					"interface/ftdi/esp32_devkitj_v1.cfg", // official Espressif ESP-Prog module
+					"target/esp32.cfg" // ESP32 (original) SoC
+				]
+			}
+		}
+	}
+}
